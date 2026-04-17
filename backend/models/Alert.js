@@ -1,33 +1,41 @@
-const mongoose = require('mongoose');
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/db');
 
-const AlertSchema = new mongoose.Schema(
+const Alert = sequelize.define(
+  'Alert',
   {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
     type: {
-      type: String,
-      enum: ['CPU_SPIKE', 'MEMORY_HIGH', 'SYSTEM_CRITICAL'],
-      required: true,
+      type: DataTypes.ENUM('CPU_SPIKE', 'MEMORY_HIGH', 'SYSTEM_CRITICAL'),
+      allowNull: false,
     },
     message: {
-      type: String,
-      required: true,
+      type: DataTypes.TEXT,
+      allowNull: false,
     },
     value: {
-      type: Number,
-      required: true,
+      type: DataTypes.FLOAT,
+      allowNull: false,
     },
     threshold: {
-      type: Number,
-      default: 80,
+      type: DataTypes.FLOAT,
+      defaultValue: 80,
     },
     resolved: {
-      type: Boolean,
-      default: false,
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
     },
     resolvedAt: {
-      type: Date,
+      type: DataTypes.DATE,
     },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+  }
 );
 
-module.exports = mongoose.model('Alert', AlertSchema);
+module.exports = Alert;

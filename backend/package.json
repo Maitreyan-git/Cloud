@@ -1,25 +1,33 @@
 {
-  "name": "cloud-monitor-backend",
+  "name": "cloud-app-backend",
   "version": "1.0.0",
-  "description": "Cloud Performance Monitor - Backend API Server",
+  "description": "Cloud-Based Web Application with AWS S3 and RDS Integration",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "migrate": "node migrations/migrate.js",
+    "test": "node tests/apiTests.js",
+    "stress-test": "node tests/stressTest.js",
+    "monitor": "node scripts/monitoring.js"
   },
   "dependencies": {
-    "express": "^4.18.2",
+    "aws-sdk": "^2.1500.0",
+    "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "mongoose": "^8.0.3",
-    "bcryptjs": "^2.4.3",
-    "jsonwebtoken": "^9.0.2",
-    "socket.io": "^4.6.2",
-    "os-utils": "^0.0.14",
-    "systeminformation": "^5.21.20",
+    "express": "^4.18.2",
     "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.0",
     "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.6.5",
+    "sequelize": "^6.35.2",
+    "socket.io": "^4.6.2",
+    "sqlite3": "^6.0.1",
+    "systeminformation": "^5.21.20",
     "uuid": "^9.0.1"
   },
   "devDependencies": {

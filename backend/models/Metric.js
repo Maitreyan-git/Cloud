@@ -1,35 +1,43 @@
-const mongoose = require('mongoose');
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/db');
 
-const MetricSchema = new mongoose.Schema(
+const Metric = sequelize.define(
+  'Metric',
   {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
     cpuLoad: {
-      type: Number,
-      required: true,
+      type: DataTypes.FLOAT,
+      allowNull: false,
     },
     memoryUsed: {
-      type: Number,
-      required: true,
+      type: DataTypes.FLOAT,
+      allowNull: false,
     },
     isSpiking: {
-      type: Boolean,
-      default: false,
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
     },
-    topProcesses: [
-      {
-        name: String,
-        cpu: Number,
-        mem: Number,
-      },
-    ],
+    topProcesses: {
+      type: DataTypes.JSON,
+      allowNull: true,
+    },
     recordedAt: {
-      type: Date,
-      default: Date.now,
+      type: DataTypes.DATE,
+      defaultValue: DataTypes.NOW,
     },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    indexes: [
+      {
+        fields: ['recordedAt'],
+      },
+    ],
+  }
 );
 
-// Index for fast time-range queries
-MetricSchema.index({ recordedAt: -1 });
-
-module.exports = mongoose.model('Metric', MetricSchema);
+module.exports = Metric;
